@@ -44,6 +44,14 @@ Build Firefox by default, or select a browser explicitly:
 
 The Firefox XPI is written to `dist/obs-scene-switcher.xpi`; the Chrome package is `dist/obs-scene-switcher-chrome.zip`.
 
+To publish both packages as assets in a GitHub Release, install and authenticate the GitHub CLI (`gh`), then run:
+
+```sh
+./build.sh publish
+```
+
+The release tag is generated from the version in both manifests (for example, `v0.2.0`). The command refuses to overwrite an existing release with that tag. Commit and push the source changes before publishing so the release points at the intended commit.
+
 ## Install
 
 ### Firefox

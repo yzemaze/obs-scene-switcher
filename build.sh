@@ -4,14 +4,14 @@ set -eu
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 target=${1:-firefox}
 if [ "$#" -gt 1 ]; then
-  printf 'Usage: %s [firefox|chrome|all]\n' "$0" >&2
+  printf 'Usage: %s [firefox|chrome|all|publish]\n' "$0" >&2
   exit 2
 fi
 
 case "$target" in
-  firefox|chrome|all) ;;
+  firefox|chrome|all|publish) ;;
   *)
-    printf 'Usage: %s [firefox|chrome|all]\n' "$0" >&2
+    printf 'Usage: %s [firefox|chrome|all|publish]\n' "$0" >&2
     exit 2
     ;;
 esac
@@ -67,6 +67,39 @@ build_one() {
 if [ "$target" = all ]; then
   build_one firefox
   build_one chrome
+elif [ "$target" = publish ]; then
+  if ! command -v gh >/dev/null 2>&1; then
+    printf 'Install and authenticate the GitHub CLI (gh) to publish a release.\n' >&2
+    exit 1
+  fi
+
+  version=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$script_dir/manifest.json" | head -n 1)
+  if [ -z "$version" ]; then
+    printf 'Could not read the version from manifest.json.\n' >&2
+    exit 1
+  fi
+  chrome_version=$(sed -n 's/^[[:space:]]*"version":[[:space:]]*"\([^"]*\)".*/\1/p' "$script_dir/manifest.chrome.json" | head -n 1)
+  if [ "$version" != "$chrome_version" ]; then
+    printf 'Firefox and Chrome manifest versions do not match.\n' >&2
+    exit 1
+  fi
+
+  repository=$(cd "$script_dir" && gh repo view --json nameWithOwner --jq .nameWithOwner)
+  tag="v$version"
+  if gh release view "$tag" --repo "$repository" >/dev/null 2>&1; then
+    printf 'Release %s already exists for %s.\n' "$tag" "$repository" >&2
+    exit 1
+  fi
+
+  build_one firefox
+  build_one chrome
+  gh release create "$tag" \
+    "$script_dir/dist/obs-scene-switcher.xpi" \
+    "$script_dir/dist/obs-scene-switcher-chrome.zip" \
+    --repo "$repository" \
+    --title "OBS Scene Switcher $version" \
+    --generate-notes \
+    --target "$(git -C "$script_dir" rev-parse HEAD)"
 else
   build_one "$target"
 fi
