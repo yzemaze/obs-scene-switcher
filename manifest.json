@@ -1,0 +1,30 @@
+
+{
+  "manifest_version": 2,
+  "name": "OBS Scene Switcher",
+  "version": "0.2.0",
+  "description": "Automatically switches OBS scenes based on the active Firefox tab.",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": true
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "obs-scene-switcher@example.local",
+      "strict_min_version": "109.0"
+    }
+  },
+  "content_security_policy": "script-src 'self'; object-src 'self'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*"
+}

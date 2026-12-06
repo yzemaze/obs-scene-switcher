@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "OBS Scene Switcher",
+  "version": "0.2.0",
+  "description": "Automatically switches OBS scenes based on the active browser tab.",
+  "minimum_chrome_version": "122",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; connect-src 'self' ws://localhost:* ws://127.0.0.1:*"
+  }
+}

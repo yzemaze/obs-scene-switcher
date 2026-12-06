@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>OBS Scene Switcher Settings</title>
+  <style>
+    body {
+      font: 15px system-ui, sans-serif;
+      max-width: 620px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background: #18181b;
+      color: #f4f4f5;
+    }
+    h1 { font-size: 25px; }
+    h2 { font-size: 17px; margin-top: 28px; }
+    label { display: block; margin-top: 15px; }
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      background: #27272a;
+      color: white;
+      border: 1px solid #52525b;
+      border-radius: 6px;
+    }
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+      font: inherit;
+    }
+    button {
+      padding: 10px 16px;
+      margin: 15px 6px 0 0;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #6366f1;
+      color: white;
+    }
+    #status { margin-top: 20px; color: #a1a1aa; }
+    .hint { color: #a1a1aa; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>OBS Scene Switcher</h1>
+  <p class="hint">
+    Automatically switch OBS scenes based on the active
+    Firefox tab in this profile.
+  </p>
+
+  <h2>Website detection</h2>
+
+  <label>
+    Sites and URL filters
+    <textarea id="domain" rows="4" placeholder="example.com&#10;example.net/meetings&#10;https://video.example.org/watch/*"></textarea>
+  </label>
+
+  <p class="hint">
+    One filter per line. Hosts also match subdomains. Add a path to match that path and its subpaths; use * as a path wildcard.
+  </p>
+
+  <h2>OBS connection</h2>
+
+  <label>
+    Host
+    <input id="host" placeholder="localhost">
+  </label>
+
+  <label>
+    WebSocket port
+    <input id="port" type="number" placeholder="4455">
+  </label>
+
+  <label>
+    WebSocket password
+    <input id="password" type="password">
+  </label>
+
+  <button id="test">Test connection</button>
+
+  <h2>Scene configuration</h2>
+
+  <button id="refresh">Refresh OBS scenes</button>
+
+  <label>
+    Scene when domain matches
+    <select id="targetScene">
+      <option value="">Refresh scene list first</option>
+    </select>
+  </label>
+
+  <label>
+    Default scene
+    <select id="defaultScene">
+      <option value="">Refresh scene list first</option>
+    </select>
+  </label>
+
+  <button id="save">Save settings</button>
+
+  <p id="status">Ready.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>
